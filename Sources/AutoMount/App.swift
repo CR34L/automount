@@ -1,3 +1,6 @@
+// AutoMount — https://github.com/CR34L/automount
+// Copyright © 2026 CR34L. Licensed under the MIT License.
+
 import AppKit
 import SwiftUI
 
@@ -89,6 +92,7 @@ struct MenuContent: View {
             openSettings()
         }
         .keyboardShortcut(",")
+        Button("About AutoMount") { showAbout() }
         Divider()
         Button("Quit AutoMount") { NSApp.terminate(nil) }.keyboardShortcut("q")
     }
@@ -102,6 +106,28 @@ struct MenuContent: View {
         NSApp.activate(ignoringOtherApps: true)
         openWindow(id: "login")
     }
+}
+
+/// Standard About panel with version, copyright (from Info.plist) and project link.
+@MainActor
+func showAbout() {
+    let credits = NSMutableAttributedString(
+        string: "Keeps every SMB share on your local network mounted.\n",
+        attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.labelColor])
+    credits.append(NSAttributedString(
+        string: AppInfo.repoURL.absoluteString,
+        attributes: [.font: NSFont.systemFont(ofSize: 11), .link: AppInfo.repoURL]))
+    NSApp.activate(ignoringOtherApps: true)
+    NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
+}
+
+enum AppInfo {
+    static let repoURL = URL(string: "https://github.com/CR34L/automount")!
+    static var version: String {
+        let i = Bundle.main.infoDictionary
+        return "\(i?["CFBundleShortVersionString"] as? String ?? "dev") (\(i?["CFBundleVersion"] as? String ?? "0"))"
+    }
+    static let copyright = "Copyright © 2026 CR34L. MIT License."
 }
 
 struct LoginWindow: View {

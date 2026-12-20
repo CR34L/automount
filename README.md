@@ -49,6 +49,14 @@ This scans once, prints each server, its login user and its shares (● mounted,
 
 Turn off **Open at Login**, quit the app, delete `/Applications/AutoMount.app`, and optionally run `defaults delete io.github.cr34l.automount`.
 
-## License
+## Info
 
-MIT
+- Version 0.1.0. Requires macOS 14 or later, tested on macOS 27.
+- Bundle ID: `io.github.cr34l.automount`
+- Issues and feature requests: https://github.com/CR34L/automount/issues
+- The menu's **About AutoMount** and Settings → General → About show the version and copyright.
+
+## License & copyright
+
+Copyright © 2026 CR34L.
+Released under the [MIT License](LICENSE).

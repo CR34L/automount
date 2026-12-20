@@ -1,3 +1,6 @@
+// AutoMount — https://github.com/CR34L/automount
+// Copyright © 2026 CR34L. Licensed under the MIT License.
+
 import Foundation
 import SystemConfiguration
 

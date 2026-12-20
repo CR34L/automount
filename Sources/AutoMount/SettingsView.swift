@@ -1,3 +1,6 @@
+// AutoMount — https://github.com/CR34L/automount
+// Copyright © 2026 CR34L. Licensed under the MIT License.
+
 import SwiftUI
 
 struct SettingsView: View {
@@ -38,6 +41,9 @@ private struct GeneralTab: View {
                 if let d = model.lastScan {
                     Text("Last scan: \(d.formatted(date: .omitted, time: .standard))").font(.caption)
                 }
+                LabeledContent("Version", value: AppInfo.version)
+                Link("github.com/CR34L/automount", destination: AppInfo.repoURL)
+                Text(AppInfo.copyright).font(.caption).foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
